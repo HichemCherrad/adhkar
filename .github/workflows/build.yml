@@ -1,5 +1,11 @@
 name: Build IPA
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md"]
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: macos-15
@@ -11,3 +17,11 @@ jobs:
         with:
           name: Adhkar-ipa
           path: Adhkar.ipa
+      - name: Publish public download
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v2.0.$GITHUB_RUN_NUMBER" Adhkar.ipa --target "$GITHUB_SHA" --latest \
+            --title "أذكاري 2.0" \
+            --notes "القرآن الكريم والأذكار. حمّل Adhkar.ipa وثبّته باستخدام TrollStore (iOS 15 أو أحدث)."
