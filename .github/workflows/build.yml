@@ -1,0 +1,12 @@
+name: Build IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Adhkar-ipa
+          path: Adhkar.ipa
