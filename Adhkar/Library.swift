@@ -36,7 +36,7 @@ private func d(_ text: String, _ repeats: Int = 1, _ note: String? = nil) -> Ite
 /// Quran passages are taken from the bundled mushaf text, never retyped.
 private func q(_ surah: Int, _ range: ClosedRange<Int>, _ repeats: Int = 1) -> Item {
     let s = Quran.surah(surah)
-    var text = range.map { s.text($0) + " ﴿" + arabicNumber($0) + "﴾" }.joined(separator: " ")
+    var text = range.map { s.text($0) + " ﴿" + digits($0) + "﴾" }.joined(separator: " ")
     if range.lowerBound == 1, let basmala = s.basmala { text = basmala + "\n" + text }
     return Item(text: text, repeats: repeats, note: "سورة \(s.name)")
 }

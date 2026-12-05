@@ -19,17 +19,18 @@ iOS 15 أو أحدث • مجاني • بدون إعلانات • يعمل ب�
 ## ✨ المميزات
 
 ### 📖 القرآن الكريم
+- عرض المصحف في **604 صفحات** بآيات متصلة، مع تقليب الصفحات
 - فهرس السور الـ114 وفهرس الأجزاء الثلاثين
 - البحث عن سورة أو آية
-- حفظ موضع القراءة والمتابعة منه
-- خط **Amiri Quran** مع إمكانية تغيير حجمه
+- حفظ الصفحة والمتابعة منها
+- خط **Amiri Quran** يتلاءم مع الشاشة، مع زر للتكبير
 
 ### 🤲 الأذكار
 أذكار الصباح • أذكار المساء • الاستيقاظ • النوم • بعد الصلاة • السفر • المنزل • المسجد والأذان • الوضوء والخلاء • الطعام والشراب • الهمّ والكرب • المطر • عيادة المريض • أدعية من القرآن • التسبيح والاستغفار
 
 - عدّاد للتكرار: اضغط بعدد المرات المطلوبة
 - انتقال تلقائي إلى الذكر التالي مع اهتزاز خفيف
-- حفظ التقدّم خلال اليوم، ويبدأ من جديد في اليوم التالي
+- يبدأ العدّ من أول ذكر في كل مرة تغلق فيها التطبيق وتعود إليه
 
 ### 🎨 التصميم
 - واجهة عربية بالأزرق الملكي والذهبي
@@ -65,7 +66,7 @@ iOS 15 أو أحدث • مجاني • بدون إعلانات • يعمل ب�
 
 ## English
 
-**Adhkari** is an Arabic iPhone app with the Holy Quran (surah and juz index, search, reading bookmark) and daily adhkar with a repeat counter, in light and dark mode. Requires iOS 15+.
+**Adhkari** is an Arabic iPhone app with the Holy Quran (604-page continuous layout, surah and juz index, search, page bookmark) and daily adhkar with a repeat counter, in light and dark mode. Requires iOS 15+.
 
 **Install:** [download Adhkar.ipa](https://github.com/HichemCherrad/adhkar/releases/latest/download/Adhkar.ipa), then share it to **TrollStore** and tap **Install** (or use Filza with AppSync Unified on a jailbroken device).
 

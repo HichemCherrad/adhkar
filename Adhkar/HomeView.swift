@@ -6,7 +6,14 @@ struct HomeView: View {
     @AppStorage("darkMode") private var darkMode = true
 
     var body: some View {
-        NavigationView {
+        let preview = UserDefaults.standard.integer(forKey: "previewPage")
+        if preview > 0 {
+            return AnyView(NavigationView { MushafView(page: preview) }.navigationViewStyle(.stack))
+        }
+        if preview < 0 {
+            return AnyView(NavigationView { ReaderView(category: Library.categories[0]) }.navigationViewStyle(.stack))
+        }
+        return AnyView(NavigationView {
             ZStack {
                 Theme.background.ignoresSafeArea()
                 ScrollView {
@@ -37,7 +44,9 @@ struct HomeView: View {
         }
         .navigationViewStyle(.stack)
         .accentColor(Theme.gold)
-        .onChange(of: scenePhase) { _ in store.refreshDay() }
+        .onChange(of: scenePhase) { phase in
+            if phase == .background { store.resetAll() }
+        })
     }
 }
 
