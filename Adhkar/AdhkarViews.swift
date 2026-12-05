@@ -25,7 +25,7 @@ struct CategoriesView: View {
     private func subtitle(_ category: DhikrCategory) -> String {
         let done = store.completed(category)
         if done == category.adhkar.count { return "اكتملت، تقبّل الله" }
-        return "\(arabicNumber(done)) من \(arabicNumber(category.adhkar.count))"
+        return "\(digits(done)) من \(digits(category.adhkar.count))"
     }
 }
 
@@ -45,7 +45,7 @@ struct ReaderView: View {
             VStack(spacing: 12) {
                 ProgressView(value: Double(store.completed(category)), total: Double(list.count))
                     .accentColor(Theme.gold)
-                Text("\(arabicNumber(index + 1)) من \(arabicNumber(list.count))")
+                Text("\(digits(index + 1)) من \(digits(list.count))")
                     .font(.footnote).foregroundColor(.white.opacity(0.8))
                 TabView(selection: $index) {
                     ForEach(Array(list.enumerated()), id: \.element.id) { i, dhikr in
@@ -70,8 +70,8 @@ struct ReaderView: View {
                 index = 0
             }
         }
+        .onChange(of: store.session) { _ in index = 0 }
         .onAppear {
-            store.refreshDay()
             index = list.firstIndex { !store.isDone(category, $0) } ?? 0
         }
     }
@@ -85,7 +85,7 @@ struct ReaderView: View {
                     }
                     Text(dhikr.text)
                         .font(Theme.arabic(CGFloat(fontSize)))
-                        .lineSpacing(8)
+                        .lineSpacing(0)
                         .multilineTextAlignment(.center)
                         .foregroundColor(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
@@ -115,7 +115,7 @@ struct ReaderView: View {
                     if done {
                         Image(systemName: "checkmark").font(.system(size: 38, weight: .bold))
                     } else {
-                        Text(arabicNumber(dhikr.repeats - count))
+                        Text(digits(dhikr.repeats - count))
                             .font(.system(size: 38, weight: .bold, design: .rounded))
                     }
                 }
@@ -125,7 +125,7 @@ struct ReaderView: View {
                 .animation(.easeOut(duration: 0.2), value: count)
             }
             .buttonStyle(.plain)
-            Text("التكرار: \(arabicNumber(dhikr.repeats))")
+            Text("التكرار: \(digits(dhikr.repeats))")
                 .font(.footnote).foregroundColor(.white.opacity(0.8))
         }
     }

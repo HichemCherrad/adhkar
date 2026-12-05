@@ -22,6 +22,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v2.0.$GITHUB_RUN_NUMBER" Adhkar.ipa --target "$GITHUB_SHA" --latest \
-            --title "أذكاري 2.0" \
+          gh release create "v2.2.$GITHUB_RUN_NUMBER" Adhkar.ipa --target "$GITHUB_SHA" --latest \
+            --title "أذكاري 2.2" \
             --notes "القرآن الكريم والأذكار. حمّل Adhkar.ipa وثبّته باستخدام TrollStore (iOS 15 أو أحدث)."

@@ -27,7 +27,7 @@ extension View {
     /// Right-to-left Arabic layout with the chosen appearance. Sheets need it too.
     func arabicScreen(dark: Bool) -> some View {
         environment(\.layoutDirection, .rightToLeft)
-            .environment(\.locale, Locale(identifier: "ar"))
+            .environment(\.locale, Locale(identifier: "ar@numbers=latn"))
             .preferredColorScheme(dark ? .dark : .light)
     }
 }
@@ -38,9 +38,14 @@ enum Theme {
     static let gold = Color(red: 1.00, green: 0.80, blue: 0.24)
 
     static let card = dynamic(light: (0.99, 0.97, 0.91), dark: (0.08, 0.12, 0.24))
-    static let page = dynamic(light: (0.98, 0.95, 0.87), dark: (0.04, 0.06, 0.12))
-    static let ink = dynamic(light: (0.08, 0.10, 0.18), dark: (0.95, 0.93, 0.86))
-    static let accent = dynamic(light: (0.11, 0.23, 0.62), dark: (1.00, 0.80, 0.24))
+    static let uiPage = uiDynamic(light: (0.98, 0.95, 0.87), dark: (0.04, 0.06, 0.12))
+    static let uiInk = uiDynamic(light: (0.08, 0.10, 0.18), dark: (0.95, 0.93, 0.86))
+    static let uiAccent = uiDynamic(light: (0.11, 0.23, 0.62), dark: (1.00, 0.80, 0.24))
+    static let uiHighlight = uiDynamic(light: (1.00, 0.88, 0.50), dark: (0.30, 0.25, 0.08))
+
+    static let page = Color(uiPage)
+    static let ink = Color(uiInk)
+    static let accent = Color(uiAccent)
 
     static var background: LinearGradient {
         LinearGradient(colors: [royal, navy], startPoint: .top, endPoint: .bottom)
@@ -49,10 +54,14 @@ enum Theme {
     static func arabic(_ size: CGFloat) -> Font { .custom("AmiriQuran-Regular", size: size) }
 
     private static func dynamic(light: (CGFloat, CGFloat, CGFloat), dark: (CGFloat, CGFloat, CGFloat)) -> Color {
-        Color(UIColor { traits in
+        Color(uiDynamic(light: light, dark: dark))
+    }
+
+    private static func uiDynamic(light: (CGFloat, CGFloat, CGFloat), dark: (CGFloat, CGFloat, CGFloat)) -> UIColor {
+        UIColor { traits in
             let c = traits.userInterfaceStyle == .dark ? dark : light
             return UIColor(red: c.0, green: c.1, blue: c.2, alpha: 1)
-        })
+        }
     }
 
     static func styleNavigationBar() {
@@ -69,32 +78,13 @@ enum Theme {
     }
 }
 
-func arabicNumber(_ n: Int) -> String {
-    String(String(n).map { c in
-        c.wholeNumberValue.map { Character(UnicodeScalar(0x0660 + $0)!) } ?? c
-    })
-}
+/// Numbers are always written 0-9.
+func digits(_ n: Int) -> String { String(n) }
 
+/// Adhkar counters live only while the app is open.
 final class ProgressStore: ObservableObject {
     @Published private(set) var counts: [String: Int] = [:]
-    private var day = ""
-
-    init() { refreshDay() }
-
-    /// Progress starts fresh every new day.
-    func refreshDay() {
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: Date())
-        let today = "\(c.year!)-\(c.month!)-\(c.day!)"
-        guard today != day else { return }
-        day = today
-        let defaults = UserDefaults.standard
-        if defaults.string(forKey: "day") == today {
-            counts = defaults.dictionary(forKey: "counts") as? [String: Int] ?? [:]
-        } else {
-            counts = [:]
-            save()
-        }
-    }
+    @Published private(set) var session = 0
 
     private func key(_ category: DhikrCategory, _ dhikr: Dhikr) -> String { category.id + "." + dhikr.id }
 
@@ -107,16 +97,15 @@ final class ProgressStore: ObservableObject {
     func increment(_ category: DhikrCategory, _ dhikr: Dhikr) {
         guard !isDone(category, dhikr) else { return }
         counts[key(category, dhikr)] = count(category, dhikr) + 1
-        save()
     }
 
     func reset(_ category: DhikrCategory) {
         for d in category.adhkar { counts[key(category, d)] = nil }
-        save()
     }
 
-    private func save() {
-        UserDefaults.standard.set(day, forKey: "day")
-        UserDefaults.standard.set(counts, forKey: "counts")
+    /// Called when the app is closed: everything starts again from the first dhikr.
+    func resetAll() {
+        counts = [:]
+        session += 1
     }
 }

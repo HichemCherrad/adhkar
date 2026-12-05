@@ -37,7 +37,9 @@ struct HomeView: View {
         }
         .navigationViewStyle(.stack)
         .accentColor(Theme.gold)
-        .onChange(of: scenePhase) { _ in store.refreshDay() }
+        .onChange(of: scenePhase) { phase in
+            if phase == .background { store.resetAll() }
+        }
     }
 }
 
